@@ -153,6 +153,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fca89247609239eeb6915e6991111866b92d7b31025e69302bbf430cc4d2c38"
 dependencies = [
  "cfg-if",
+ "const-random",
  "getrandom",
  "once_cell",
  "serde",
@@ -764,7 +765,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 [[package]]
 name = "cherenkov"
 version = "0.0.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "arc-swap",
  "async-channel",
@@ -789,7 +790,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-cpu"
 version = "0.0.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "arrayvec",
  "cherenkov",
@@ -813,7 +814,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-gpu"
 version = "0.0.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "ash",
  "block2 0.6.2",
@@ -866,7 +867,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-record"
 version = "0.0.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "cherenkov-shader",
  "color",
@@ -885,7 +886,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-shader"
 version = "0.0.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "half",
  "naga",
@@ -895,7 +896,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-simd"
 version = "0.0.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "fearless_simd",
 ]
@@ -903,7 +904,7 @@ dependencies = [
 [[package]]
 name = "cherenkov-stroke"
 version = "0.0.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "kurbo",
  "num-bigint",
@@ -939,7 +940,7 @@ dependencies = [
 [[package]]
 name = "cocoa-ui"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "bitflags 2.13.2",
  "block2 0.6.2",
@@ -1016,6 +1017,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "const-random"
+version = "0.1.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d38d4bb3e79c716fd0330d8da84171b0135e59e01076e99f22b75a64c56e952c"
+dependencies = [
+ "const-random-macro",
+]
+
+[[package]]
+name = "const-random-macro"
+version = "0.1.18"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d66bb491e9fc48cb3fed9d57df886880a751d540d645ebc86b6d9d35b8fa8457"
+dependencies = [
+ "getrandom",
+ "tiny-keccak",
+]
+
+[[package]]
 name = "const_panic"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1063,6 +1083,12 @@ dependencies = [
  "core-foundation",
  "libc",
 ]
+
+[[package]]
+name = "core_detect"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
 
 [[package]]
 name = "core_maths"
@@ -1218,7 +1244,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1324,6 +1350,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "encoding_rs"
+version = "0.8.44"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5"
+dependencies = [
+ "cfg-if",
+ "core_detect",
+ "multiversion_no_op",
+ "rustversion",
+ "scopeguard",
+ "simdutf8",
+]
+
+[[package]]
 name = "endi"
 version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1384,7 +1424,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1498,7 +1538,7 @@ dependencies = [
 [[package]]
 name = "filtrate"
 version = "0.2.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "blocking",
  "bytemuck",
@@ -1521,7 +1561,7 @@ dependencies = [
 [[package]]
 name = "filtrate-core"
 version = "0.2.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "askama",
 ]
@@ -1529,7 +1569,7 @@ dependencies = [
 [[package]]
 name = "filtrate-derive"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -1922,11 +1962,12 @@ checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
 [[package]]
 name = "hydrolysis"
 version = "0.3.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "accesskit",
  "accesskit_ios",
  "accesskit_macos",
+ "accesskit_unix",
  "accesskit_winit",
  "android_logger",
  "async-task",
@@ -1950,6 +1991,7 @@ dependencies = [
  "kurbo",
  "libc",
  "lru",
+ "memmap2",
  "nami",
  "native-executor",
  "ndk",
@@ -1963,6 +2005,7 @@ dependencies = [
  "parley",
  "peniko",
  "png",
+ "polling",
  "pollster",
  "raw-window-handle",
  "rustc-hash 2.1.3",
@@ -1970,6 +2013,7 @@ dependencies = [
  "serde_json",
  "signal-hook",
  "skrifa 0.48.0",
+ "smithay-client-toolkit 0.21.1",
  "softbuffer",
  "thiserror 2.0.21",
  "tracing",
@@ -2008,15 +2052,16 @@ dependencies = [
  "windows 0.62.2",
  "windows-sys 0.61.2",
  "winit",
- "x11-dl",
  "x11rb 0.14.0",
+ "xim",
+ "xkbcommon-dl",
  "zbus 5.19.0",
 ]
 
 [[package]]
 name = "hydrolysis-style"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "cherenkov-record",
  "kurbo",
@@ -3008,6 +3053,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "multiversion_no_op"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
+
+[[package]]
 name = "naga"
 version = "30.0.2"
 source = "git+https://github.com/water-rs/wgpu?branch=fix%2Fmetal-shared-memory-v30#68544c99579524dd46cc73eac03b49f8f680b768"
@@ -3168,7 +3219,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3823,7 +3874,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
 dependencies = [
  "libc",
- "windows-sys 0.45.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4453,7 +4504,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4492,7 +4543,7 @@ dependencies = [
  "ab_glyph",
  "log",
  "memmap2",
- "smithay-client-toolkit",
+ "smithay-client-toolkit 0.19.2",
  "tiny-skia",
 ]
 
@@ -4746,6 +4797,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "smithay-client-toolkit"
+version = "0.21.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "74dc9ee14b0fdcb535f9556141bacac070c994a977d2240ee455d7438a617f00"
+dependencies = [
+ "bitflags 2.13.2",
+ "cursor-icon",
+ "log",
+ "memmap2",
+ "rustix 1.1.6",
+ "thiserror 2.0.21",
+ "wayland-client",
+ "wayland-csd-frame",
+ "wayland-cursor",
+ "wayland-protocols",
+ "wayland-protocols-experimental",
+ "wayland-protocols-misc",
+ "wayland-protocols-wlr",
+ "wayland-scanner",
+ "xkeysym",
+]
+
+[[package]]
 name = "smol_str"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4936,7 +5010,7 @@ dependencies = [
  "getrandom",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5018,6 +5092,15 @@ dependencies = [
  "quick-error",
  "weezl",
  "zune-jpeg",
+]
+
+[[package]]
+name = "tiny-keccak"
+version = "2.0.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2c9d3793400a45f954c52e73d068316d76b6f4e36977e3fcebb13a2721e80237"
+dependencies = [
+ "crunchy",
 ]
 
 [[package]]
@@ -5593,7 +5676,7 @@ dependencies = [
 [[package]]
 name = "waterui"
 version = "0.5.2"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "waterui-internal",
 ]
@@ -5601,7 +5684,7 @@ dependencies = [
 [[package]]
 name = "waterui-accessibility"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "nami",
  "suiteki",
@@ -5612,7 +5695,7 @@ dependencies = [
 [[package]]
 name = "waterui-apple-menu"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "cocoa-ui",
  "nami",
@@ -5624,7 +5707,7 @@ dependencies = [
 [[package]]
 name = "waterui-assets"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "blocking",
  "memmap2",
@@ -5637,7 +5720,7 @@ dependencies = [
 [[package]]
 name = "waterui-assets-core"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "blocking",
  "tempfile",
@@ -5647,7 +5730,7 @@ dependencies = [
 [[package]]
 name = "waterui-assets-macros"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -5660,7 +5743,7 @@ dependencies = [
 [[package]]
 name = "waterui-assets-planner"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "cargo_metadata",
  "heck",
@@ -5676,7 +5759,7 @@ dependencies = [
 [[package]]
 name = "waterui-backend-core"
 version = "0.5.2"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "cpu-time",
  "executor-core",
@@ -5711,7 +5794,7 @@ dependencies = [
 [[package]]
 name = "waterui-capture"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "nami",
  "thiserror 2.0.21",
@@ -5721,7 +5804,7 @@ dependencies = [
 [[package]]
 name = "waterui-color"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "cherenkov-record",
  "color",
@@ -5735,7 +5818,7 @@ dependencies = [
 [[package]]
 name = "waterui-contract"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "tracing",
 ]
@@ -5743,7 +5826,7 @@ dependencies = [
 [[package]]
 name = "waterui-controls"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "executor-core",
  "nami",
@@ -5770,7 +5853,7 @@ dependencies = [
 [[package]]
 name = "waterui-core"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "anyhow",
  "nami",
@@ -5788,12 +5871,12 @@ dependencies = [
 [[package]]
 name = "waterui-easing"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 
 [[package]]
 name = "waterui-form"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "getrandom",
  "jiff",
@@ -5817,7 +5900,7 @@ dependencies = [
 [[package]]
 name = "waterui-frame-rate"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "nami",
 ]
@@ -5825,7 +5908,7 @@ dependencies = [
 [[package]]
 name = "waterui-graphics"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "arc-swap",
  "bytemuck",
@@ -5859,7 +5942,7 @@ dependencies = [
 [[package]]
 name = "waterui-icon"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "waterui-accessibility",
  "waterui-core",
@@ -5870,7 +5953,7 @@ dependencies = [
 [[package]]
 name = "waterui-interaction"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "bitflags 2.13.2",
  "keyboard-types",
@@ -5885,7 +5968,7 @@ dependencies = [
 [[package]]
 name = "waterui-internal"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "nami",
  "pastey",
@@ -5918,7 +6001,7 @@ dependencies = [
 [[package]]
 name = "waterui-layout"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "nami",
  "num-traits",
@@ -5931,7 +6014,7 @@ dependencies = [
 [[package]]
 name = "waterui-locale"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "fixed_decimal",
  "iana-time-zone",
@@ -5957,7 +6040,7 @@ dependencies = [
 [[package]]
 name = "waterui-locale-parser"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "toml",
 ]
@@ -5965,7 +6048,7 @@ dependencies = [
 [[package]]
 name = "waterui-macros"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "cherenkov-record",
  "heck",
@@ -5981,12 +6064,12 @@ dependencies = [
 [[package]]
 name = "waterui-meta"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 
 [[package]]
 name = "waterui-navigation"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "nami",
  "waterui-controls",
@@ -6021,7 +6104,7 @@ dependencies = [
 [[package]]
 name = "waterui-preview-protocol"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "half",
  "png",
@@ -6033,7 +6116,7 @@ dependencies = [
 [[package]]
 name = "waterui-resources"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "waterui-core",
 ]
@@ -6041,7 +6124,7 @@ dependencies = [
 [[package]]
 name = "waterui-shape"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "nami",
  "waterui-core",
@@ -6053,7 +6136,7 @@ dependencies = [
 [[package]]
 name = "waterui-signal"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "nami",
  "num-traits",
@@ -6062,7 +6145,7 @@ dependencies = [
 [[package]]
 name = "waterui-structural-transition"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "waterui-core",
 ]
@@ -6084,7 +6167,7 @@ dependencies = [
 [[package]]
 name = "waterui-testing"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "accesskit",
  "cargo_metadata",
@@ -6107,7 +6190,7 @@ dependencies = [
 [[package]]
 name = "waterui-text"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "nami",
  "parley",
@@ -6127,7 +6210,7 @@ dependencies = [
 [[package]]
 name = "waterui-url"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 dependencies = [
  "base64",
  "nami-core",
@@ -6138,7 +6221,7 @@ dependencies = [
 [[package]]
 name = "waterui-watcher-set"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 
 [[package]]
 name = "wayland-backend"
@@ -6197,6 +6280,32 @@ dependencies = [
  "bitflags 2.13.2",
  "wayland-backend",
  "wayland-client",
+ "wayland-scanner",
+]
+
+[[package]]
+name = "wayland-protocols-experimental"
+version = "20251230.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "91c6c3e7178e553d093d46999032bc79aafea9dedd71dd702c8ace7bbc25cf13"
+dependencies = [
+ "bitflags 2.13.2",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "wayland-scanner",
+]
+
+[[package]]
+name = "wayland-protocols-misc"
+version = "0.3.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e9567599ef23e09b8dad6e429e5738d4509dfc46b3b21f32841a304d16b29c8"
+dependencies = [
+ "bitflags 2.13.2",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
  "wayland-scanner",
 ]
 
@@ -6462,7 +6571,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6904,7 +7013,7 @@ dependencies = [
  "redox_syscall 0.4.1",
  "rustix 0.38.44",
  "sctk-adwaita",
- "smithay-client-toolkit",
+ "smithay-client-toolkit 0.19.2",
  "smol_str",
  "tracing",
  "unicode-segmentation",
@@ -6995,6 +7104,7 @@ dependencies = [
  "libc",
  "rustix 1.1.6",
  "x11rb-protocol 0.14.0",
+ "xcursor",
 ]
 
 [[package]]
@@ -7014,6 +7124,38 @@ name = "xcursor"
 version = "0.3.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "163b33ed8786455e2fa5d72f554057ce3f3182425434f756cd39c99839d88e23"
+
+[[package]]
+name = "xim"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28eeca625387ebe77f391175dfd5cbdfa1dd1b25eb66820b5c9b19d64a2296b0"
+dependencies = [
+ "ahash",
+ "hashbrown 0.17.2",
+ "log",
+ "x11rb 0.14.0",
+ "xim-ctext",
+ "xim-parser",
+]
+
+[[package]]
+name = "xim-ctext"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a4af1bc64b152f8ee409b4c07978078f79de5d93375217804d8358a77c5bb9e6"
+dependencies = [
+ "encoding_rs",
+]
+
+[[package]]
+name = "xim-parser"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bb506ad59e78bbf0237fc5b906b8bbd550c38f7f23dd0bdc7f94e5391c031257"
+dependencies = [
+ "bitflags 2.13.2",
+]
 
 [[package]]
 name = "xkbcommon-dl"
@@ -7405,22 +7547,22 @@ source = "git+https://github.com/water-rs/waterkit?branch=main#0e355ccf8c60c9f94
 [[patch.unused]]
 name = "waterui-dylib"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 
 [[patch.unused]]
 name = "waterui-inspector-protocol"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 
 [[patch.unused]]
 name = "waterui-map"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 
 [[patch.unused]]
 name = "waterui-webview"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=core%2Fmove-signal-helpers#61b8cb10fafcdf89604e7044a6f1744f5147dc77"
+source = "git+https://github.com/water-rs/waterui?branch=main#6adbc4c711637ef8df4257f65db1ebc77406ca4e"
 
 [[patch.unused]]
 name = "wgpu-core-deps-emscripten"
