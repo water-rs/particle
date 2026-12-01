@@ -7,7 +7,7 @@ use crate::{
 };
 use core::num::NonZeroU32;
 use std::time::{Duration, Instant};
-use waterui_core::{Computed, Environment, IntoSignal, IntoSignalF32, SignalExt, View};
+use waterui_core::{Computed, Environment, IntoSignal, SignalExt, View};
 use waterui_graphics::{
     GpuView,
     backend::GpuContentLeaf,
@@ -15,6 +15,7 @@ use waterui_graphics::{
     gpu::{FrameTime, GpuRuntime, Offscreen, OffscreenFormat, Readback},
     offscreen::{OffscreenError, OffscreenSize},
 };
+use waterui_signal::IntoSignalF32;
 
 /// High-performance GPU particle system.
 ///

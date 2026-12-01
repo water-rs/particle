@@ -5,9 +5,6 @@ edition = "2021"
 authors = ["Lexo Liu"]
 publish = false
 
-[features]
-dev = ["waterui/dynamic_linking"]
-
 [dependencies]
 pollster = "1.0"
 waterui = "0.5.2"

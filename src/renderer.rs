@@ -12,12 +12,13 @@ use num_traits::ToPrimitive;
 use shaderloom::ShaderStage;
 use std::mem::offset_of;
 use std::sync::mpsc::{self, Receiver, Sender};
-use waterui_core::{Computed, Environment, Signal, SignalExt, flatten_signal};
+use waterui_core::{Computed, Environment, Signal, SignalExt};
 use waterui_graphics::{
     GpuContent,
     color::WorkingColor,
     gpu::{Context, Frame, wgpu},
 };
+use waterui_signal::flatten_signal;
 
 /// Resolved particle configuration ready for GPU.
 #[derive(Clone, Debug)]
