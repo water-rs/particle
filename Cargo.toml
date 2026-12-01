@@ -36,6 +36,7 @@ multiple_crate_versions = "allow"
 # Each requirement names the version the pinned revision provides; every bound
 # moves to the released version in the commit that drops the pins below.
 waterui-core = { version = "0.5.1" }
+waterui-signal = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
 # The particle system is `GpuContent` end to end — the simulation is a wgpu
 # compute pipeline and the draw is instanced rendering into an engine layer —
 # so the Cherenkov GPU stack is an unconditional edge, not an optional one.
@@ -103,6 +104,7 @@ waterui-map = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-navigation = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-preview-protocol = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-shape = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-signal = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-testing = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-text = { git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-url = { git = "https://github.com/water-rs/waterui", branch = "main" }
