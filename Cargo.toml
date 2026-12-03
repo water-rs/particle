@@ -119,9 +119,6 @@ waterkit-dialog = { git = "https://github.com/water-rs/waterkit", branch = "main
 waterkit-fs = { git = "https://github.com/water-rs/waterkit", branch = "main" }
 waterkit-location = { git = "https://github.com/water-rs/waterkit", branch = "main" }
 waterkit-permission = { git = "https://github.com/water-rs/waterkit", branch = "main" }
-nami = { git = "https://github.com/water-rs/nami", branch = "main" }
-nami-core = { git = "https://github.com/water-rs/nami", branch = "main" }
-nami-derive = { git = "https://github.com/water-rs/nami", branch = "main" }
 
 # The `waterui-svg` component rides its `dev` head, where the
 # recording-contract port already landed.
