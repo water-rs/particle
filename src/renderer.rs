@@ -945,7 +945,7 @@ mod tests {
 
     #[test]
     fn reactive_config_crosses_render_thread_channel() {
-        let rate = Binding::new(100.0_f32);
+        let rate = Binding::container(100.0_f32);
         let mut config = ParticleConfig::default();
         config.emitter.rate = rate.computed();
         let (feed, renderer) = ParticleRenderer::reactive(128, config, &Environment::new());
