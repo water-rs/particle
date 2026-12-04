@@ -12,10 +12,13 @@ use std::{env, fs, path::PathBuf};
 use waterui_core::Environment;
 use waterui_graphics::{
     color::Color,
-    gpu::GpuRuntime,
+    gpu::{GpuRuntime, wgpu},
     offscreen::{OffscreenImage, OffscreenSize},
 };
-use waterui_particle::{ParticleShape, ParticleSystem};
+use waterui_particle::{
+    BlendMode, ParticleShape, ParticleSystem, TextureParticleEmitter, TextureSeedParams,
+    TextureSimState,
+};
 
 const FRAME_STEP: Duration = Duration::from_nanos(16_666_667);
 
@@ -278,6 +281,238 @@ fn particle_visual_gallery_renders_non_blank_frames() {
         fs::create_dir_all(&output_dir).expect("visual gallery output directory must be creatable");
         let output_path = output_dir.join(format!("{}.png", spec.stage));
         OffscreenImage::new(image.width(), image.height(), rgba8)
+            .save_png(&output_path)
+            .unwrap_or_else(|error| panic!("failed to write {}: {error}", output_path.display()));
+    }
+}
+
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "small synthetic test texture dimensions and clamped 0..=255 color channels"
+)]
+fn synthetic_chat_bubble_rgba8(width: u32, height: u32) -> Vec<u8> {
+    let mut pixels = vec![0u8; (width * height * 4) as usize];
+    let radius = 24.0_f32;
+    for y in 0..height {
+        for x in 0..width {
+            let fx = x as f32 + 0.5;
+            let fy = y as f32 + 0.5;
+            let cx = fx.clamp(radius, width as f32 - radius);
+            let cy = fy.clamp(radius, height as f32 - radius);
+            let dist = (fx - cx).hypot(fy - cy);
+            if dist > radius {
+                continue;
+            }
+            let norm_x = fx / width as f32;
+            let norm_y = fy / height as f32;
+            // Vibrant blue-to-teal gradient bubble with two bright white "text" stripes inside.
+            let is_text_stripe = (0.28..0.42).contains(&norm_y) && (0.08..0.82).contains(&norm_x)
+                || (0.56..0.70).contains(&norm_y) && (0.08..0.60).contains(&norm_x);
+            let (red, green, blue) = if is_text_stripe {
+                (250u8, 252u8, 255u8)
+            } else {
+                let red = 96.0_f32.mul_add(norm_x, 28.0).round() as u8;
+                let green = 92.0_f32.mul_add(1.0 - norm_y, 118.0).round() as u8;
+                let blue = 48.0_f32.mul_add(-norm_x, 242.0).round() as u8;
+                (red, green, blue)
+            };
+            let idx = ((y * width + x) * 4) as usize;
+            pixels[idx..idx + 4].copy_from_slice(&[red, green, blue, 255]);
+        }
+    }
+    pixels
+}
+
+fn readback_rgba8_texture(
+    device: &wgpu::Device,
+    queue: &wgpu::Queue,
+    texture: &wgpu::Texture,
+    width: u32,
+    height: u32,
+) -> Vec<u8> {
+    use std::sync::mpsc;
+
+    let bytes_per_row = (width * 4).div_ceil(wgpu::COPY_BYTES_PER_ROW_ALIGNMENT)
+        * wgpu::COPY_BYTES_PER_ROW_ALIGNMENT;
+    let buffer = device.create_buffer(&wgpu::BufferDescriptor {
+        label: Some("Texture Emitter Visual Readback"),
+        size: u64::from(bytes_per_row) * u64::from(height),
+        usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+        mapped_at_creation: false,
+    });
+    let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor::default());
+    encoder.copy_texture_to_buffer(
+        wgpu::TexelCopyTextureInfo {
+            texture,
+            mip_level: 0,
+            origin: wgpu::Origin3d::ZERO,
+            aspect: wgpu::TextureAspect::All,
+        },
+        wgpu::TexelCopyBufferInfo {
+            buffer: &buffer,
+            layout: wgpu::TexelCopyBufferLayout {
+                offset: 0,
+                bytes_per_row: Some(bytes_per_row),
+                rows_per_image: Some(height),
+            },
+        },
+        wgpu::Extent3d {
+            width,
+            height,
+            depth_or_array_layers: 1,
+        },
+    );
+    queue.submit([encoder.finish()]);
+
+    let (tx, rx) = mpsc::channel();
+    buffer.map_async(wgpu::MapMode::Read, .., move |res| {
+        let _ = tx.send(res);
+    });
+    device
+        .poll(wgpu::PollType::wait_indefinitely())
+        .expect("texture emitter readback poll must complete");
+    rx.recv()
+        .expect("readback callback dropped")
+        .expect("readback mapping failed");
+
+    let mapped = buffer.get_mapped_range(..).expect("mapped range");
+    let mut out = Vec::with_capacity((width * height * 4) as usize);
+    for row in 0..height as usize {
+        let start = row * bytes_per_row as usize;
+        out.extend_from_slice(&mapped[start..start + (width * 4) as usize]);
+    }
+    drop(mapped);
+    buffer.unmap();
+    out
+}
+
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::too_many_lines,
+    reason = "visual test fixture with small integer texture dimensions"
+)]
+#[test]
+fn texture_seeded_emitter_renders_mid_emission_frames() {
+    let root = artifacts_root();
+    let runtime = pollster::block_on(GpuRuntime::new())
+        .expect("texture emitter visual test requires a working GPU runtime");
+    let ctx = runtime.context();
+    let device = ctx.device();
+    let queue = ctx.queue();
+
+    let (src_w, src_h) = (320u32, 96u32);
+    let (out_w, out_h) = (480u32, 260u32);
+    let source_pixels = synthetic_chat_bubble_rgba8(src_w, src_h);
+    let source = device.create_texture(&wgpu::TextureDescriptor {
+        label: Some("Texture Emitter Visual Source"),
+        size: wgpu::Extent3d {
+            width: src_w,
+            height: src_h,
+            depth_or_array_layers: 1,
+        },
+        mip_level_count: 1,
+        sample_count: 1,
+        dimension: wgpu::TextureDimension::D2,
+        format: wgpu::TextureFormat::Rgba8UnormSrgb,
+        usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
+        view_formats: &[],
+    });
+    queue.write_texture(
+        wgpu::TexelCopyTextureInfo {
+            texture: &source,
+            mip_level: 0,
+            origin: wgpu::Origin3d::ZERO,
+            aspect: wgpu::TextureAspect::All,
+        },
+        &source_pixels,
+        wgpu::TexelCopyBufferLayout {
+            offset: 0,
+            bytes_per_row: Some(src_w * 4),
+            rows_per_image: Some(src_h),
+        },
+        wgpu::Extent3d {
+            width: src_w,
+            height: src_h,
+            depth_or_array_layers: 1,
+        },
+    );
+
+    let target = device.create_texture(&wgpu::TextureDescriptor {
+        label: Some("Texture Emitter Visual Target"),
+        size: wgpu::Extent3d {
+            width: out_w,
+            height: out_h,
+            depth_or_array_layers: 1,
+        },
+        mip_level_count: 1,
+        sample_count: 1,
+        dimension: wgpu::TextureDimension::D2,
+        format: wgpu::TextureFormat::Rgba8UnormSrgb,
+        usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
+        view_formats: &[],
+    });
+    let target_view = target.create_view(&wgpu::TextureViewDescriptor::default());
+
+    let mut emitter = TextureParticleEmitter::new(
+        device,
+        wgpu::TextureFormat::Rgba8UnormSrgb,
+        BlendMode::Alpha,
+    );
+    let mut seed_encoder =
+        device.create_command_encoder(&wgpu::CommandEncoderDescriptor::default());
+    emitter.encode_seed(
+        device,
+        queue,
+        &mut seed_encoder,
+        &source,
+        &TextureSeedParams {
+            block_size_px: 4,
+            ..TextureSeedParams::default()
+        },
+    );
+    queue.submit([seed_encoder.finish()]);
+
+    let background = [0x0F, 0x17, 0x2A];
+    let source_rect = [
+        80.0 / out_w as f32,
+        120.0 / out_h as f32,
+        src_w as f32 / out_w as f32,
+        src_h as f32 / out_h as f32,
+    ];
+    for (stage, progress) in [("progress_035", 0.35_f32), ("progress_060", 0.60_f32)] {
+        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor::default());
+        emitter.encode_simulate(
+            queue,
+            &mut encoder,
+            &TextureSimState {
+                progress,
+                source_rect,
+                viewport_size: [out_w, out_h],
+                ..TextureSimState::default()
+            },
+        );
+        emitter.encode_render(
+            &mut encoder,
+            &target_view,
+            wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
+        );
+        queue.submit([encoder.finish()]);
+
+        let premul = readback_rgba8_texture(device, queue, &target, out_w, out_h);
+        let image = OffscreenImage::new(out_w, out_h, premul);
+        let rgba8 = composite_over_background(&image, background);
+        let visible = count_visible_particle_pixels(&rgba8, background);
+        assert!(
+            visible > 500,
+            "texture_seeded/{stage} should render a dense visible dust cloud, got {visible} pixels"
+        );
+
+        let output_dir = root.join("particle").join("texture_seeded");
+        fs::create_dir_all(&output_dir).expect("visual output dir");
+        let output_path = output_dir.join(format!("{stage}.png"));
+        OffscreenImage::new(out_w, out_h, rgba8)
             .save_png(&output_path)
             .unwrap_or_else(|error| panic!("failed to write {}: {error}", output_path.display()));
     }

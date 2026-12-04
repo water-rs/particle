@@ -30,6 +30,8 @@ mod gpu;
 mod renderer;
 mod shaders;
 mod system;
+mod texture_emitter;
 
 pub use config::{BlendMode, EmitterShape, ParticleShape};
 pub use system::{ParticleSystem, particles};
+pub use texture_emitter::{TextureParticleEmitter, TextureSeedParams, TextureSimState};
