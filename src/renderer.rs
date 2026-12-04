@@ -218,14 +218,14 @@ fn max_interaction_grid_cells(max_particles: u32) -> u32 {
     dimension * dimension
 }
 
-const fn particle_shape_code(shape: ParticleShape) -> u32 {
+pub const fn particle_shape_code(shape: ParticleShape) -> u32 {
     match shape {
         ParticleShape::Circle => 0,
         ParticleShape::Rect => 1,
     }
 }
 
-fn particle_vertex_layout() -> wgpu::VertexBufferLayout<'static> {
+pub fn particle_vertex_layout() -> wgpu::VertexBufferLayout<'static> {
     let particle_size = u64::try_from(core::mem::size_of::<GpuParticle>())
         .expect("GpuParticle size must fit into wgpu's u64 buffer addressing");
     assert_eq!(
@@ -241,7 +241,7 @@ fn particle_vertex_layout() -> wgpu::VertexBufferLayout<'static> {
     }
 }
 
-const fn blend_state(blend_mode: BlendMode) -> wgpu::BlendState {
+pub const fn blend_state(blend_mode: BlendMode) -> wgpu::BlendState {
     match blend_mode {
         BlendMode::Alpha => wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING,
         BlendMode::Additive => wgpu::BlendState {
@@ -562,7 +562,7 @@ impl GpuContent for ParticleRenderer {
             COMPUTE_SHADER.create_entry_point(device, ShaderStage::Compute, "build_grid");
         let simulate_shader =
             COMPUTE_SHADER.create_entry_point(device, ShaderStage::Compute, "simulate_particles");
-        let compute_bind_group_layout = crate::shaders::bind_group_layout(&COMPUTE_SHADER, device);
+        let [compute_bind_group_layout, _] = crate::shaders::compute_bind_group_layouts(device);
         let compute_pipeline_layout =
             device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
                 label: Some("Particle Compute PL"),

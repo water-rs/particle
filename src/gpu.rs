@@ -31,6 +31,77 @@ pub struct GpuParticle {
     pub color: Vec4,
 }
 
+/// GPU representation of a single texture-seeded particle's immutable seed data.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, ShaderType, bytemuck::Pod, bytemuck::Zeroable)]
+pub struct GpuSeedParticle {
+    /// Block center in source-local normalized coordinates `[0, 1]`.
+    pub origin_uv: Vec2,
+    /// Progress threshold at which this particle detaches.
+    pub start_delay: f32,
+    /// Particle lifetime in progress units (`0.0` marks an inactive/transparent block).
+    pub lifetime: f32,
+    /// Per-particle size multiplier jitter.
+    pub size_jitter: f32,
+    /// Initial sprite rotation in radians.
+    pub initial_rotation: f32,
+    /// Spin speed in radians per progress unit.
+    pub rot_speed: f32,
+    /// Deterministic per-particle PRNG seed.
+    pub seed_hash: u32,
+    /// Unpremultiplied linear Display P3 color sampled from the source block.
+    pub color: Vec4,
+}
+
+/// GPU uniforms for texture-seeded particle seeding and simulation.
+#[derive(Clone, Copy, Debug, Default, ShaderType)]
+pub struct TextureSeedUniforms {
+    /// Block grid columns.
+    pub grid_width: u32,
+    /// Block grid rows.
+    pub grid_height: u32,
+    /// Block width/height in source physical pixels.
+    pub block_size_px: u32,
+    /// Deterministic PRNG seed.
+    pub seed: u32,
+    /// Non-zero when caller supplied explicit per-block start delays.
+    pub has_custom_delays: u32,
+    /// Minimum averaged alpha required to emit a particle.
+    pub alpha_threshold: f32,
+    /// Fraction of progress spanned by the directional sweep front.
+    pub sweep_spread: f32,
+    /// Random jitter amplitude added to the sweep start delay.
+    pub delay_jitter: f32,
+    /// Normalized directional sweep vector in source-local UV space.
+    pub sweep_direction: Vec2,
+    /// Randomized lifetime range `(min, max)`.
+    pub lifetime_range: Vec2,
+    /// Source slot rectangle `(x0, y0, width, height)` in normalized viewport coordinates.
+    pub source_rect: Vec4,
+    /// Current transition/simulation progress.
+    pub progress: f32,
+    /// Curl-noise velocity field amplitude.
+    pub curl_strength: f32,
+    /// Spatial frequency of the curl-noise potential field.
+    pub curl_frequency: f32,
+    /// Particle size multiplier at the end of its lifetime.
+    pub size_end_scale: f32,
+    /// Directional drift velocity in aspect-normalized viewport units.
+    pub drift: Vec2,
+    /// Light gravity acceleration in aspect-normalized viewport units.
+    pub gravity: Vec2,
+    /// Small initial random burst speed at detachment.
+    pub burst_speed: f32,
+    /// Alpha fade curve exponent.
+    pub fade_power: f32,
+    /// Multiplier converting block extent to particle radius.
+    pub particle_scale: f32,
+    /// Source texture width in physical pixels.
+    pub tex_width: u32,
+    /// Source texture height in physical pixels.
+    pub tex_height: u32,
+}
+
 /// GPU uniforms for compute and render shaders.
 /// Uses encase for automatic WGSL-compatible alignment.
 #[derive(Clone, Copy, Debug, Default, ShaderType)]

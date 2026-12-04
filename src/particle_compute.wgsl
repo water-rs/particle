@@ -68,6 +68,47 @@ struct Uniforms {
 @group(0) @binding(4) var<storage, read_write> cell_heads: array<atomic<u32>>;
 @group(0) @binding(5) var<storage, read_write> particle_links: array<u32>;
 
+struct SeedParticle {
+    origin_uv: vec2<f32>,
+    start_delay: f32,
+    lifetime: f32,
+    size_jitter: f32,
+    initial_rotation: f32,
+    rot_speed: f32,
+    seed_hash: u32,
+    color: vec4<f32>,
+}
+
+struct TextureSeedUniforms {
+    grid_width: u32,
+    grid_height: u32,
+    block_size_px: u32,
+    seed: u32,
+    has_custom_delays: u32,
+    alpha_threshold: f32,
+    sweep_spread: f32,
+    delay_jitter: f32,
+    sweep_direction: vec2<f32>,
+    lifetime_range: vec2<f32>,
+    source_rect: vec4<f32>,
+    progress: f32,
+    curl_strength: f32,
+    curl_frequency: f32,
+    size_end_scale: f32,
+    drift: vec2<f32>,
+    gravity: vec2<f32>,
+    burst_speed: f32,
+    fade_power: f32,
+    particle_scale: f32,
+    tex_width: u32,
+    tex_height: u32,
+}
+
+@group(1) @binding(0) var<storage, read> tex_uniforms: TextureSeedUniforms;
+@group(1) @binding(1) var source_texture: texture_2d<f32>;
+@group(1) @binding(2) var<storage, read_write> seed_particles: array<SeedParticle>;
+@group(1) @binding(3) var<storage, read> custom_delays: array<f32>;
+
 const INVALID_INDEX: u32 = 0xffffffffu;
 const TAU: f32 = 6.283185307179586;
 
@@ -319,5 +360,199 @@ fn simulate_particles(@builtin(global_invocation_id) global_id: vec3<u32>) {
         }
     }
 
+    particle_target[index] = p;
+}
+
+fn hash21_noise(p: vec2<f32>, seed: f32) -> f32 {
+    var q = fract(p * vec2<f32>(123.34, 456.21) + vec2<f32>(seed * 0.137, seed * 0.293));
+    q += dot(q, q + 45.32);
+    return fract(q.x * q.y);
+}
+
+fn value_noise_2d(p: vec2<f32>, seed: f32) -> f32 {
+    let i = floor(p);
+    let f = fract(p);
+    let u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+
+    let a = hash21_noise(i + vec2<f32>(0.0, 0.0), seed);
+    let b = hash21_noise(i + vec2<f32>(1.0, 0.0), seed);
+    let c = hash21_noise(i + vec2<f32>(0.0, 1.0), seed);
+    let d = hash21_noise(i + vec2<f32>(1.0, 1.0), seed);
+
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+fn curl_potential(p: vec2<f32>, seed: f32) -> f32 {
+    return value_noise_2d(p, seed) * 0.65
+        + value_noise_2d(p * 2.13 + vec2<f32>(7.4, -3.1), seed + 13.7) * 0.35;
+}
+
+fn curl_noise_2d(p: vec2<f32>, seed: f32) -> vec2<f32> {
+    let eps = 0.025;
+    let dy = curl_potential(p + vec2<f32>(0.0, eps), seed)
+        - curl_potential(p - vec2<f32>(0.0, eps), seed);
+    let dx = curl_potential(p + vec2<f32>(eps, 0.0), seed)
+        - curl_potential(p - vec2<f32>(eps, 0.0), seed);
+    return vec2<f32>(dy, -dx) / (2.0 * eps);
+}
+
+fn block_hash_unit(x: u32, y: u32, seed: u32) -> f32 {
+    let h = pcg_hash(x * 374761393u ^ y * 668265263u ^ seed * 1442695041u);
+    return f32(h) / 4294967295.0;
+}
+
+fn sweep_projection(uv: vec2<f32>, dir: vec2<f32>) -> f32 {
+    let denom = max(abs(dir.x) + abs(dir.y), 0.00001);
+    return clamp(dot(uv - vec2<f32>(0.5, 0.5), dir) / denom + 0.5, 0.0, 1.0);
+}
+
+@compute @workgroup_size(64)
+fn seed_from_texture(@builtin(global_invocation_id) global_id: vec3<u32>) {
+    let index = global_id.x;
+    let total = tex_uniforms.grid_width * tex_uniforms.grid_height;
+    if (index >= total) {
+        return;
+    }
+
+    let bx = index % tex_uniforms.grid_width;
+    let by = index / tex_uniforms.grid_width;
+    let k = max(tex_uniforms.block_size_px, 1u);
+    let max_x = i32(max(tex_uniforms.tex_width, 1u) - 1u);
+    let max_y = i32(max(tex_uniforms.tex_height, 1u) - 1u);
+
+    // Average premultiplied RGBA over up to a 3x3 sample sub-grid inside the k*k block
+    // so thin strokes and text glyphs are captured reliably without requiring filterability.
+    let taps = min(k, 3u);
+    var sum = vec4<f32>(0.0);
+    var count = 0.0;
+    for (var sy = 0u; sy < taps; sy += 1u) {
+        let oy = (sy * k + k / (taps * 2u)) % k;
+        let py = min(i32(by * k + oy), max_y);
+        for (var sx = 0u; sx < taps; sx += 1u) {
+            let ox = (sx * k + k / (taps * 2u)) % k;
+            let px = min(i32(bx * k + ox), max_x);
+            sum += textureLoad(source_texture, vec2<i32>(px, py), 0);
+            count += 1.0;
+        }
+    }
+    let avg = sum / max(count, 1.0);
+
+    var seeded: SeedParticle;
+    seeded.origin_uv = vec2<f32>(
+        (f32(bx) + 0.5) / f32(tex_uniforms.grid_width),
+        (f32(by) + 0.5) / f32(tex_uniforms.grid_height),
+    );
+
+    if (avg.a <= tex_uniforms.alpha_threshold) {
+        seeded.start_delay = 10.0;
+        seeded.lifetime = 0.0;
+        seeded.size_jitter = 0.0;
+        seeded.initial_rotation = 0.0;
+        seeded.rot_speed = 0.0;
+        seeded.seed_hash = 0u;
+        seeded.color = vec4<f32>(0.0);
+        seed_particles[index] = seeded;
+        return;
+    }
+
+    let straight_rgb = avg.rgb / max(avg.a, 0.0001);
+    seeded.color = vec4<f32>(straight_rgb, avg.a);
+
+    var rng = pcg_hash(index ^ (tex_uniforms.seed * 2654435761u) ^ 0x9e3779b9u);
+    if (tex_uniforms.has_custom_delays != 0u) {
+        seeded.start_delay = custom_delays[index];
+    } else {
+        let proj = sweep_projection(seeded.origin_uv, tex_uniforms.sweep_direction);
+        let jitter = block_hash_unit(bx, by, tex_uniforms.seed);
+        seeded.start_delay = 0.001 + proj * tex_uniforms.sweep_spread + jitter * tex_uniforms.delay_jitter;
+    }
+
+    seeded.lifetime = max(
+        mix_f32(tex_uniforms.lifetime_range.x, tex_uniforms.lifetime_range.y, rand(&rng)),
+        0.001,
+    );
+    seeded.size_jitter = mix_f32(0.85, 1.25, rand(&rng));
+    seeded.initial_rotation = rand(&rng) * TAU;
+    seeded.rot_speed = mix_f32(-4.5, 4.5, rand(&rng));
+    seeded.seed_hash = rng;
+    seed_particles[index] = seeded;
+}
+
+@compute @workgroup_size(64)
+fn simulate_texture_particles(@builtin(global_invocation_id) global_id: vec3<u32>) {
+    let index = global_id.x;
+    if (index >= uniforms.max_particles) {
+        return;
+    }
+
+    let s = seed_particles[index];
+    let elapsed = tex_uniforms.progress - s.start_delay;
+
+    var p: Particle;
+    if (s.lifetime <= 0.0 || elapsed <= 0.0 || elapsed >= s.lifetime) {
+        p.pos = vec2<f32>(-10.0, -10.0);
+        p.vel = vec2<f32>(0.0, 0.0);
+        p.life = 0.0;
+        p.max_life = 0.0;
+        p.size = 0.0;
+        p.rotation = 0.0;
+        p.rot_speed = 0.0;
+        p._pad0 = 0.0;
+        p._pad1 = 0.0;
+        p._pad2 = 0.0;
+        p.color = vec4<f32>(0.0);
+        particle_target[index] = p;
+        return;
+    }
+
+    let u = clamp(elapsed / s.lifetime, 0.0, 1.0);
+    let src_origin = tex_uniforms.source_rect.xy;
+    let src_size = max(tex_uniforms.source_rect.zw, vec2<f32>(0.00001, 0.00001));
+    var pos = src_origin + s.origin_uv * src_size;
+
+    let vp = vec2<f32>(
+        max(f32(uniforms.viewport_width), 1.0),
+        max(f32(uniforms.viewport_height), 1.0),
+    );
+    let min_dim = min(vp.x, vp.y);
+    let aspect_inv = vec2<f32>(min_dim / vp.x, min_dim / vp.y);
+
+    // Match particle diameter in pixels to the source block footprint in the viewport.
+    let block_out_px = max(
+        src_size.x * vp.x / f32(max(tex_uniforms.grid_width, 1u)),
+        src_size.y * vp.y / f32(max(tex_uniforms.grid_height, 1u)),
+    );
+    let base_size = (0.5 * block_out_px * tex_uniforms.particle_scale) / min_dim * s.size_jitter;
+
+    // Deterministic curl-noise + upward drift + light gravity integration from t = 0 to elapsed.
+    var rng = s.seed_hash;
+    let burst_angle = rand(&rng) * TAU;
+    let burst_mag = tex_uniforms.burst_speed * (0.4 + 0.6 * rand(&rng));
+    var vel = tex_uniforms.drift * 0.45
+        + vec2<f32>(cos(burst_angle), sin(burst_angle)) * burst_mag;
+
+    let substeps = 12u;
+    let step_dt = elapsed / f32(substeps);
+    let field_seed = f32(tex_uniforms.seed & 1023u) * 0.17;
+    for (var step = 0u; step < substeps; step += 1u) {
+        let sample_p = (pos / max(aspect_inv, vec2<f32>(0.0001))) * tex_uniforms.curl_frequency;
+        let curl = curl_noise_2d(sample_p, field_seed) * tex_uniforms.curl_strength;
+        let target_vel = tex_uniforms.drift + curl;
+        vel = mix(vel, target_vel, clamp(step_dt * 5.0, 0.0, 1.0)) + tex_uniforms.gravity * step_dt;
+        pos += vel * aspect_inv * step_dt;
+    }
+
+    let fade = pow(max(1.0 - u, 0.0), tex_uniforms.fade_power);
+    p.pos = pos;
+    p.vel = vel;
+    p.life = (1.0 - u) * s.lifetime;
+    p.max_life = s.lifetime;
+    p.size = base_size * mix_f32(1.0, tex_uniforms.size_end_scale, u);
+    p.rotation = s.initial_rotation + s.rot_speed * elapsed;
+    p.rot_speed = s.rot_speed;
+    p._pad0 = 0.0;
+    p._pad1 = 0.0;
+    p._pad2 = 0.0;
+    p.color = vec4<f32>(s.color.rgb, s.color.a * fade);
     particle_target[index] = p;
 }

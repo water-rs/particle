@@ -136,7 +136,7 @@ fn vs_main(
     out.position = vec4<f32>(clip_pos.x, -clip_pos.y, 0.0, 1.0);
     out.uv = (quad_pos + 1.0) * 0.5;
     let ratio = life / max_life;
-    out.color = mix(uniforms.color_end, uniforms.color_start, ratio);
+    out.color = mix(uniforms.color_end, uniforms.color_start, ratio) * color;
     return out;
 }
 
