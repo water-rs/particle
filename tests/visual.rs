@@ -1,13 +1,10 @@
-//! Headless visual showcase tests for `waterui-particle`.
+//! Headless offscreen rendering tests for `waterui-particle`.
 //!
 //! Renders deterministic particle scenes offscreen via [`ParticleSystem::render_offscreen`],
-//! composites them onto dark opaque backdrops for inspection, verifies that particles
-//! actually drew non-background pixels, and writes canonical
-//! `<suite>/<case>/<stage>.png` artifacts under `WATERUI_TEST_ARTIFACTS_DIR`
-//! (or under `CARGO_TARGET_TMPDIR/visual-gallery` when unset).
+//! composites them onto dark opaque backdrops, and verifies that particles
+//! draw non-background pixels.
 
 use core::{f32::consts::PI, num::NonZeroU32, time::Duration};
-use std::{env, fs, path::PathBuf};
 
 use waterui_core::Environment;
 use waterui_graphics::{
@@ -130,13 +127,6 @@ fn bounce_box_scene() -> ParticleSystem {
         .softness(0.25)
 }
 
-fn artifacts_root() -> PathBuf {
-    env::var_os("WATERUI_TEST_ARTIFACTS_DIR").map_or_else(
-        || PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("visual-gallery"),
-        PathBuf::from,
-    )
-}
-
 fn composite_over_background(output: &OffscreenImage, background: [u8; 3]) -> Vec<u8> {
     output
         .premultiplied_rgba8()
@@ -250,10 +240,9 @@ const fn showcase_specs() -> [ShowcaseSpec; 8] {
 }
 
 #[test]
-fn particle_visual_gallery_renders_non_blank_frames() {
-    let root = artifacts_root();
+fn particle_offscreen_scenes_render_non_blank_frames() {
     let runtime = pollster::block_on(GpuRuntime::new())
-        .expect("particle visual gallery requires a working GPU runtime");
+        .expect("particle offscreen test requires a working GPU runtime");
     let env = Environment::new();
 
     for spec in showcase_specs() {
@@ -276,13 +265,6 @@ fn particle_visual_gallery_renders_non_blank_frames() {
             spec.case,
             spec.stage
         );
-
-        let output_dir = root.join("particle").join(spec.case);
-        fs::create_dir_all(&output_dir).expect("visual gallery output directory must be creatable");
-        let output_path = output_dir.join(format!("{}.png", spec.stage));
-        OffscreenImage::new(image.width(), image.height(), rgba8)
-            .save_png(&output_path)
-            .unwrap_or_else(|error| panic!("failed to write {}: {error}", output_path.display()));
     }
 }
 
@@ -395,7 +377,6 @@ fn readback_rgba8_texture(
 )]
 #[test]
 fn texture_seeded_emitter_renders_mid_emission_frames() {
-    let root = artifacts_root();
     let runtime = pollster::block_on(GpuRuntime::new())
         .expect("texture emitter visual test requires a working GPU runtime");
     let ctx = runtime.context();
@@ -508,12 +489,5 @@ fn texture_seeded_emitter_renders_mid_emission_frames() {
             visible > 500,
             "texture_seeded/{stage} should render a dense visible dust cloud, got {visible} pixels"
         );
-
-        let output_dir = root.join("particle").join("texture_seeded");
-        fs::create_dir_all(&output_dir).expect("visual output dir");
-        let output_path = output_dir.join(format!("{stage}.png"));
-        OffscreenImage::new(out_w, out_h, rgba8)
-            .save_png(&output_path)
-            .unwrap_or_else(|error| panic!("failed to write {}: {error}", output_path.display()));
     }
 }

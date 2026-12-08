@@ -140,8 +140,9 @@ jobs:
     needs: bump
     uses: water-rs/.github/.github/workflows/visual-gallery.yml@main
     with:
-      packages: "-p waterui-particle"
-      nextest-args: "--test visual"
+      backend: hydrolysis
+      platform: linux
+      path: examples/particle
       artifact-name: "particle-visual-gallery"
 
   result:

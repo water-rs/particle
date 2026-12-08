@@ -7,7 +7,7 @@ use waterui::app::App;
 use waterui::color::Srgb;
 use waterui::prelude::*;
 use waterui::preview;
-use waterui::reactive::{binding, Binding};
+use waterui::reactive::{Binding, binding};
 use waterui_particle::{ParticleShape, ParticleSystem};
 
 // --- Demos ---
@@ -285,7 +285,7 @@ fn mode_opacity(mode: &Binding<i32>, target: i32) -> Computed<f32> {
         .computed()
 }
 
-fn background_layers(mode: &Binding<i32>) -> impl View {
+fn background_layers(mode: &Binding<i32>) -> impl View + use<> {
     zstack((
         Color::srgb_hex("#0F172A").opacity(
             mode.clone()
@@ -303,7 +303,7 @@ fn background_layers(mode: &Binding<i32>) -> impl View {
     ))
 }
 
-fn particle_layers(mode: &Binding<i32>) -> impl View {
+fn particle_layers(mode: &Binding<i32>) -> impl View + use<> {
     zstack((
         rain().opacity(mode_opacity(mode, 0)),
         snow().opacity(mode_opacity(mode, 1)),
@@ -316,11 +316,64 @@ fn particle_layers(mode: &Binding<i32>) -> impl View {
     ))
 }
 
-fn particle_button(mode: &Binding<i32>, label: &'static str, target: i32, width: f32) -> impl View {
+fn particle_button(
+    mode: &Binding<i32>,
+    label: &'static str,
+    target: i32,
+    width: f32,
+) -> impl View + use<> {
     button(text(label))
         .action(move |State(m): State<Binding<i32>>| m.set(target))
         .state(mode)
         .width(width)
+}
+
+/// Rain particles on a slate backdrop.
+#[preview(width = 360, height = 480)]
+pub fn rain_preview() -> impl View {
+    zstack((Color::srgb_hex("#0F172A"), rain()))
+}
+
+/// Snow particles on a slate backdrop.
+#[preview(width = 360, height = 360)]
+pub fn snow_preview() -> impl View {
+    zstack((Color::srgb_hex("#0F172A"), snow()))
+}
+
+/// Drifting fog particles on a deep green backdrop.
+#[preview(width = 360, height = 360)]
+pub fn fog_preview() -> impl View {
+    zstack((Color::srgb_hex("#1a221a"), fog()))
+}
+
+/// Additive flame particles on a black backdrop.
+#[preview(width = 360, height = 360)]
+pub fn flame_preview() -> impl View {
+    zstack((Color::from(Srgb::BLACK), flame()))
+}
+
+/// Fountain firework sparks on a black backdrop.
+#[preview(width = 360, height = 360)]
+pub fn firework_preview() -> impl View {
+    zstack((Color::from(Srgb::BLACK), firework()))
+}
+
+/// Multi-layer tumbling confetti on a light backdrop.
+#[preview(width = 360, height = 360)]
+pub fn confetti_preview() -> impl View {
+    zstack((Color::srgb_hex("#F0F4F8"), confetti_view()))
+}
+
+/// Radial debris burst on a black backdrop.
+#[preview(width = 360, height = 360)]
+pub fn explosion_preview() -> impl View {
+    zstack((Color::from(Srgb::BLACK), explosion()))
+}
+
+/// Colliding particles inside bounded rect and circular obstacles.
+#[preview(width = 360, height = 360)]
+pub fn bounce_box_preview() -> impl View {
+    zstack((Color::srgb_hex("#08111E"), bounce_box()))
 }
 
 /// Demo View

@@ -1,12 +1,10 @@
 [package]
 name = "particle-example"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 authors = ["Lexo Liu"]
 publish = false
 
 [dependencies]
-pollster = "1.0"
 waterui = "0.5.2"
-waterui-graphics = { version = "0.5.1", features = ["gpu", "image-decode"] }
 waterui-particle = { path = "../.." }
