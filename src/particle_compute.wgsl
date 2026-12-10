@@ -104,7 +104,7 @@ struct TextureSeedUniforms {
     tex_height: u32,
 }
 
-@group(1) @binding(0) var<storage, read> tex_uniforms: TextureSeedUniforms;
+@group(1) @binding(0) var<uniform> tex_uniforms: TextureSeedUniforms;
 @group(1) @binding(1) var source_texture: texture_2d<f32>;
 @group(1) @binding(2) var<storage, read_write> seed_particles: array<SeedParticle>;
 @group(1) @binding(3) var<storage, read> custom_delays: array<f32>;

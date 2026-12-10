@@ -9,7 +9,7 @@
 //! Reuses `particle_compute.wgsl` (`seed_from_texture`, `simulate_texture_particles`)
 //! and `particle_render.wgsl` (`vs_main`, `fs_main`) directly.
 
-use encase::{ShaderSize, StorageBuffer};
+use encase::{ShaderSize, StorageBuffer, UniformBuffer};
 use glam::{Vec2, Vec4};
 use shaderloom::ShaderStage;
 use waterui_graphics::gpu::wgpu;
@@ -261,7 +261,7 @@ impl TextureParticleEmitter {
         let tex_uniform_buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("Texture Seed Uniforms"),
             size: <TextureSeedUniforms as ShaderSize>::SHADER_SIZE.get(),
-            usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST,
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
 
@@ -713,7 +713,7 @@ fn write_particle_uniforms(queue: &wgpu::Queue, buffer: &wgpu::Buffer, uniforms:
 }
 
 fn write_tex_uniforms(queue: &wgpu::Queue, buffer: &wgpu::Buffer, uniforms: &TextureSeedUniforms) {
-    let mut data = StorageBuffer::new([0; TEX_SEED_UNIFORM_SIZE]);
+    let mut data = UniformBuffer::new([0; TEX_SEED_UNIFORM_SIZE]);
     data.write(uniforms)
         .expect("failed to encode texture seed uniforms");
     queue.write_buffer(buffer, 0, data.as_ref());
@@ -1010,5 +1010,28 @@ mod tests {
         queue.submit([enc3.finish()]);
         let done: Vec<GpuParticle> = read_buffer(device, queue, emitter.particle_buffer(), 16);
         assert!(done.iter().all(|p| p.life <= 0.0));
+    }
+
+    #[test]
+    fn compute_pipeline_fits_within_default_webgpu_limits() {
+        let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+        let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
+            power_preference: wgpu::PowerPreference::LowPower,
+            ..wgpu::RequestAdapterOptions::default()
+        }))
+        .expect("WebGPU limits test requires a working GPU adapter");
+        let (device, _queue) =
+            pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
+                label: Some("Texture Emitter Default Limits Device"),
+                required_features: shaderloom::required_features(adapter.features()),
+                required_limits: wgpu::Limits::default().or_worse_values_from(&adapter.limits()),
+                ..wgpu::DeviceDescriptor::default()
+            }))
+            .expect("device with WebGPU default limits must open");
+        let _emitter = TextureParticleEmitter::new(
+            &device,
+            wgpu::TextureFormat::Rgba8UnormSrgb,
+            BlendMode::Alpha,
+        );
     }
 }
