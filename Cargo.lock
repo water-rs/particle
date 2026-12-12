@@ -117,9 +117,9 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "ahash"
-version = "0.8.16"
+version = "0.8.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df3ca8d1551af9c10613a1d38022524dc2ea76206f87b36e9d273bbe8e3e8d05"
+checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
 dependencies = [
  "cfg-if",
  "const-random",
@@ -176,6 +176,15 @@ name = "anyhow"
 version = "1.0.105"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+
+[[package]]
+name = "apple-availability"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6da85e771380ce03655f16f3ac454432f0a2cbc43fe6f04bef07ff94524bbf2"
+dependencies = [
+ "objc2 0.6.5",
+]
 
 [[package]]
 name = "arc-swap"
@@ -646,9 +655,9 @@ dependencies = [
 
 [[package]]
 name = "cc"
-version = "1.13.0"
+version = "1.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
+checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
 dependencies = [
  "find-msvc-tools",
  "shlex",
@@ -675,7 +684,8 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 [[package]]
 name = "cherenkov"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8ca764ca50213f6d4c18509af6ee7ac143155b7b407eee64c0e101a179e83549"
 dependencies = [
  "arc-swap",
  "async-channel",
@@ -701,7 +711,8 @@ dependencies = [
 [[package]]
 name = "cherenkov-cpu"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4d6f4fecf00141db2db1e0a10fdeda1090a4437c43fc9499ea73dfc2643da1e4"
 dependencies = [
  "arrayvec",
  "cherenkov",
@@ -725,8 +736,10 @@ dependencies = [
 [[package]]
 name = "cherenkov-gpu"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d1837af3ac727149aa0bcc989faf58479140f26c4de455ac15366cbdab250cd0"
 dependencies = [
+ "apple-availability",
  "ash",
  "block2 0.6.2",
  "blocking",
@@ -781,7 +794,8 @@ dependencies = [
 [[package]]
 name = "cherenkov-record"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "58471cd54a1a47bea060027b6bd9b9e23a1e3bf9fdefcd3b3ca48827430318a1"
 dependencies = [
  "cherenkov-shader",
  "color",
@@ -800,8 +814,9 @@ dependencies = [
 
 [[package]]
 name = "cherenkov-shader"
-version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ab6ad82b6eb8a3ef69a3601372050dafdc2e3fb72f5ae88605b61a58bd112cd8"
 dependencies = [
  "half",
  "naga",
@@ -811,15 +826,17 @@ dependencies = [
 [[package]]
 name = "cherenkov-simd"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d72dab3f2543a14f7d03d0d69e252a526830f87df85a2e01abb1b8a54d19caa8"
 dependencies = [
  "fearless_simd",
 ]
 
 [[package]]
 name = "cherenkov-stroke"
-version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1ae36c88e6d7c126260aefedcecd9ee7f658a52c899b2ed3393e274b1b4b5ec8"
 dependencies = [
  "kurbo",
  "num-bigint",
@@ -829,8 +846,10 @@ dependencies = [
 [[package]]
 name = "cocoa-ui"
 version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3e7bcd41886362206b1ea8d9ddfe6afbc4e2bba0db1c7d302dfb8741d5fbb296"
 dependencies = [
+ "apple-availability",
  "bitflags",
  "block2 0.6.2",
  "dispatch2",
@@ -1361,8 +1380,9 @@ dependencies = [
 
 [[package]]
 name = "filtrate"
-version = "0.2.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77f2cf784dc30fc73afbc44dd077132cf546d5717a67ab60f9254838960d7e30"
 dependencies = [
  "blocking",
  "bytemuck",
@@ -1384,16 +1404,18 @@ dependencies = [
 
 [[package]]
 name = "filtrate-core"
-version = "0.2.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c89ae689838eb97eeb5ae2a971e229c03eee146b29d818930a912fe70491f2cf"
 dependencies = [
  "askama",
 ]
 
 [[package]]
 name = "filtrate-derive"
-version = "0.1.0"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "23921cf623040d36227c7b091849064feadaaccc408704680eaf8e3d548fba8c"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -1403,9 +1425,9 @@ dependencies = [
 
 [[package]]
 name = "find-msvc-tools"
-version = "0.1.17"
+version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
+checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 
 [[package]]
 name = "fixed_decimal"
@@ -1790,7 +1812,7 @@ checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
 [[package]]
 name = "hydrolysis"
 version = "0.3.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "git+https://github.com/water-rs/waterui?branch=main#12ab446696e2eb72b8b571e95bffe6a56dd35067"
 dependencies = [
  "accesskit",
  "accesskit_ios",
@@ -1884,8 +1906,9 @@ dependencies = [
 
 [[package]]
 name = "hydrolysis-style"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c716b91fca4405f4a133da76d27e18663289dae21954cf35b0b2a8e047c59d27"
 dependencies = [
  "cherenkov-record",
  "kurbo",
@@ -2400,9 +2423,9 @@ dependencies = [
 
 [[package]]
 name = "indexmap"
-version = "2.14.2"
+version = "2.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
+checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
 dependencies = [
  "equivalent",
  "hashbrown 0.17.2",
@@ -2908,9 +2931,9 @@ dependencies = [
 
 [[package]]
 name = "mio"
-version = "1.2.5"
+version = "1.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
+checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
 dependencies = [
  "libc",
  "wasi",
@@ -2919,9 +2942,9 @@ dependencies = [
 
 [[package]]
 name = "moxcms"
-version = "0.8.1"
+version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bb85c154ba489f01b25c0d36ae69a87e4a1c73a72631fc6c0eb6dde34a73e44b"
+checksum = "c43bc72de2af4ccf9054523f29f90a5d5358c7fa55b10cbed92de2208ba71191"
 dependencies = [
  "num-traits",
  "pxfm",
@@ -4049,9 +4072,9 @@ checksum = "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
 
 [[package]]
 name = "pxfm"
-version = "0.1.30"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
+checksum = "5688da11ccf90d77535f99e6ea6db13c1c8930cfd0f48a28e00127750724006d"
 
 [[package]]
 name = "quick-error"
@@ -4232,9 +4255,9 @@ dependencies = [
 
 [[package]]
 name = "roxmltree"
-version = "0.21.2"
+version = "0.21.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9da7f59328b09405b181fee1018925fad50f157afb43c0c0f5c522c256dd5907"
+checksum = "4a9cd7b33b8883867a277a43930e18c9ba8a6e0c4950fddc95e4bab50609787a"
 dependencies = [
  "memchr",
 ]
@@ -4494,9 +4517,9 @@ dependencies = [
 
 [[package]]
 name = "siphasher"
-version = "1.0.4"
+version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256"
+checksum = "54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e"
 
 [[package]]
 name = "skrifa"
@@ -4567,9 +4590,9 @@ dependencies = [
 
 [[package]]
 name = "socket2"
-version = "0.6.5"
+version = "0.6.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
+checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
@@ -4878,9 +4901,9 @@ dependencies = [
 
 [[package]]
 name = "tokio"
-version = "1.54.1"
+version = "1.54.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
 dependencies = [
  "bytes",
  "libc",
@@ -4956,22 +4979,21 @@ dependencies = [
 
 [[package]]
 name = "tracing-attributes"
-version = "0.1.31"
+version = "0.1.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da"
+checksum = "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "tracing-core"
-version = "0.1.36"
+version = "0.1.37"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a"
+checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 dependencies = [
- "once_cell",
  "valuable",
 ]
 
@@ -5367,15 +5389,16 @@ dependencies = [
 [[package]]
 name = "waterui"
 version = "0.5.2"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "git+https://github.com/water-rs/waterui?branch=main#12ab446696e2eb72b8b571e95bffe6a56dd35067"
 dependencies = [
  "waterui-internal",
 ]
 
 [[package]]
 name = "waterui-accessibility"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6f998c59b5a881e6d3a240f2308576d9953c1c8f39700b3c90450f77cc446bdc"
 dependencies = [
  "nami",
  "suiteki",
@@ -5385,8 +5408,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-animation"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b9b75554f341ff6f860ec7ea4fb63bb8f91b0bdb5418384035973f0cb7459cb"
 dependencies = [
  "nami",
  "smallvec",
@@ -5398,8 +5422,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-apple-menu"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b64fab644852ec9a3f5f49b96d37338df3231b321f4be1613aa53c2359227466"
 dependencies = [
  "cocoa-ui",
  "nami",
@@ -5411,7 +5436,7 @@ dependencies = [
 [[package]]
 name = "waterui-assets"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "git+https://github.com/water-rs/waterui?branch=main#12ab446696e2eb72b8b571e95bffe6a56dd35067"
 dependencies = [
  "blocking",
  "memmap2",
@@ -5423,8 +5448,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-assets-core"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d8ceb60796288bede41ce3fb7464b908d19475ad09a64867b6c38bd56219d4d6"
 dependencies = [
  "blocking",
  "tempfile",
@@ -5433,8 +5459,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-assets-macros"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bf72d4f549fc6ad1820253cfc3d1e0c8315ab65d8a52534c81cfcfb17ac7826"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -5446,8 +5473,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-assets-planner"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc29d11a990808806a43caab05e45317dae97493ce1537a3af4c039408b553a2"
 dependencies = [
  "cargo_metadata",
  "heck",
@@ -5463,7 +5491,7 @@ dependencies = [
 [[package]]
 name = "waterui-backend-core"
 version = "0.5.2"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "git+https://github.com/water-rs/waterui?branch=main#12ab446696e2eb72b8b571e95bffe6a56dd35067"
 dependencies = [
  "accesskit",
  "cpu-time",
@@ -5501,8 +5529,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-capture"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "21823a3b4270a55a7afd8561b9ef088a9dfda67a4614e349e2256ac002643f44"
 dependencies = [
  "nami",
  "thiserror 2.0.21",
@@ -5511,8 +5540,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-color"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7c4c471c8844511b64f4066815e0f14925b29850340c7d84122821522b2dec23"
 dependencies = [
  "cherenkov-record",
  "color",
@@ -5526,16 +5556,18 @@ dependencies = [
 
 [[package]]
 name = "waterui-contract"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ed256fdebcfb79344b8c0caa9eea035a158b4e9f86ea09a4e19da53203676aa3"
 dependencies = [
  "tracing",
 ]
 
 [[package]]
 name = "waterui-controls"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0881ff865c75779324cf1354f38f2fb8745d1210139af743ad53947a7d8b876"
 dependencies = [
  "executor-core",
  "nami",
@@ -5561,8 +5593,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-core"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7666763a5cc9581218a8e6eec7117eff40f0029e1b478d806596146e73150935"
 dependencies = [
  "anyhow",
  "nami",
@@ -5577,13 +5610,15 @@ dependencies = [
 
 [[package]]
 name = "waterui-easing"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1a8a95c369c198c1fa6937641143e5973c98c3853351b41a5b05aa7395afdbe6"
 
 [[package]]
 name = "waterui-form"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e6f9b0fc08c217f71ac9a523679038a003d999a8fe525db54b676b75e5f94450"
 dependencies = [
  "getrandom",
  "jiff 1.1.1",
@@ -5606,16 +5641,18 @@ dependencies = [
 
 [[package]]
 name = "waterui-frame-rate"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ea9a7c38a919839002132ad584832d148dc7bcef32c0f71535e09df66ae09994"
 dependencies = [
  "nami",
 ]
 
 [[package]]
 name = "waterui-graphics"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cbff8198b8249778f12f0ed32c037aa83609ce0076afeb6e1956191b816a09b8"
 dependencies = [
  "arc-swap",
  "bytemuck",
@@ -5652,7 +5689,7 @@ dependencies = [
 [[package]]
 name = "waterui-icon"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "git+https://github.com/water-rs/waterui?branch=main#12ab446696e2eb72b8b571e95bffe6a56dd35067"
 dependencies = [
  "waterui-accessibility",
  "waterui-core",
@@ -5664,8 +5701,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-interaction"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bf1817a1b34e2fea8b17bbd90995ca2b058b5074796203fb3aaaf546a02f9cb"
 dependencies = [
  "bitflags",
  "keyboard-types",
@@ -5680,8 +5718,8 @@ dependencies = [
 
 [[package]]
 name = "waterui-internal"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "git+https://github.com/water-rs/waterui?branch=main#12ab446696e2eb72b8b571e95bffe6a56dd35067"
 dependencies = [
  "nami",
  "suiteki",
@@ -5713,8 +5751,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-layout"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c9db56f6d3591ea6f6171e1264e330d9727d77964da9f981028dde55e853a854"
 dependencies = [
  "nami",
  "num-traits",
@@ -5727,8 +5766,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-locale"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2848085789b3a4c6e79ec10d36e81221ebe9baecfa52bfd42e1632c464af378e"
 dependencies = [
  "fixed_decimal",
  "iana-time-zone",
@@ -5753,16 +5793,18 @@ dependencies = [
 
 [[package]]
 name = "waterui-locale-parser"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "134ac4af604da5d9a54b4f3fa5fb6f563cb10fd4bf9d3e72549a2e431ff1ca6b"
 dependencies = [
  "toml",
 ]
 
 [[package]]
 name = "waterui-macros"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f5ca4dc81f37962883a4627fb371ae36a66ed1d89b817448e447f21b76ba878d"
 dependencies = [
  "cherenkov-record",
  "heck",
@@ -5777,13 +5819,15 @@ dependencies = [
 
 [[package]]
 name = "waterui-meta"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6e3999aec5145c3c49b55ba80f6291eca701795e4c42f27c5e4f9d912404f3b"
 
 [[package]]
 name = "waterui-navigation"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e9379b79b241b931c3ede73e2fe068ccafa0f383000e209f46b6d1877ce122c6"
 dependencies = [
  "nami",
  "waterui-controls",
@@ -5799,7 +5843,7 @@ dependencies = [
 
 [[package]]
 name = "waterui-particle"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "bytemuck",
  "encase",
@@ -5818,7 +5862,7 @@ dependencies = [
 [[package]]
 name = "waterui-preview-host"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "git+https://github.com/water-rs/waterui?branch=main#12ab446696e2eb72b8b571e95bffe6a56dd35067"
 dependencies = [
  "thiserror 2.0.21",
  "tracing",
@@ -5830,7 +5874,7 @@ dependencies = [
 [[package]]
 name = "waterui-preview-protocol"
 version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+source = "git+https://github.com/water-rs/waterui?branch=main#12ab446696e2eb72b8b571e95bffe6a56dd35067"
 dependencies = [
  "half",
  "png",
@@ -5842,16 +5886,18 @@ dependencies = [
 
 [[package]]
 name = "waterui-resources"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "66853afe571d75d8c43b463042888c61ff19fc4404c48d40eb65611e8c95bb3c"
 dependencies = [
  "waterui-core",
 ]
 
 [[package]]
 name = "waterui-shape"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0e76941bfa38900da1ee253068c4a99b8241374502d203aaccdb3f1a1e406358"
 dependencies = [
  "nami",
  "waterui-animation",
@@ -5863,8 +5909,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-signal"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a71826d9b968baa40d8c678b30052932d601303db3ae229946b775e68032f5ca"
 dependencies = [
  "nami",
  "num-traits",
@@ -5872,8 +5919,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-structural-transition"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0453a5643dd50a7476207a294710a3267f670e8e337193ded7c57cb2d92b958"
 dependencies = [
  "waterui-animation",
  "waterui-core",
@@ -5882,7 +5930,7 @@ dependencies = [
 [[package]]
 name = "waterui-svg"
 version = "0.4.0"
-source = "git+https://github.com/water-rs/svg?branch=main#696fd5b89c90d40498d35f1a72cda56e8499c5f8"
+source = "git+https://github.com/water-rs/svg?branch=main#1c977804f06962b133a8d3d953fbbf8c2becdc73"
 dependencies = [
  "tracing",
  "usvg",
@@ -5894,8 +5942,8 @@ dependencies = [
 
 [[package]]
 name = "waterui-testing"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "git+https://github.com/water-rs/waterui?branch=main#12ab446696e2eb72b8b571e95bffe6a56dd35067"
 dependencies = [
  "accesskit",
  "cargo_metadata",
@@ -5922,8 +5970,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-text"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41bb29c00a5d8cd58111f18d8430401290d6a1f1024669a0168ea89c564cc796"
 dependencies = [
  "nami",
  "smallvec",
@@ -5941,8 +5990,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-url"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "00e0baf0a28421d997a4d412d4794939377ddb00f20159c391bc2a1f5a271694"
 dependencies = [
  "base64",
  "nami-core",
@@ -5952,8 +6002,9 @@ dependencies = [
 
 [[package]]
 name = "waterui-watcher-set"
-version = "0.5.1"
-source = "git+https://github.com/water-rs/waterui?branch=main#56ca50cfd7cab41acadc688cfee47beb3b26ab2f"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9383b16ed982985d7c21903cb1cb8e5d5e62d7faf3691d414ef689ce6a942fac"
 
 [[package]]
 name = "wayland-backend"
@@ -6978,17 +7029,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[package]]
-name = "zruntime"
-version = "0.2.4"
+name = "zocket"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac67096b97c00742108c4674db6bb6178adb78c4b66a506b0e4a7a9593aa5d9e"
+checksum = "5c1011bb7a399425406a26c6f596feccb54832e0aa26faec7281561a5c514cc1"
+dependencies = [
+ "libc",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "zruntime"
+version = "0.2.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "48c0667dd8e1db295f4b839a567215743351653ab1668026f47bf8ebc848eb23"
 dependencies = [
  "futures-core",
  "futures-io",
- "rustix",
- "socket2",
+ "libc",
  "tracing",
  "windows-sys 0.61.2",
+ "zocket",
 ]
 
 [[package]]
