@@ -35,12 +35,12 @@ multiple_crate_versions = "allow"
 [dependencies]
 # Each requirement names the version the pinned revision provides; every bound
 # moves to the released version in the commit that drops the pins below.
-waterui-core = { version = "0.5.1" }
-waterui-signal = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-core = { version = ">=0.5.1, <0.7" }
+waterui-signal = { version = ">=0.5.1, <0.7", git = "https://github.com/water-rs/waterui", branch = "main" }
 # The particle system is `GpuContent` end to end — the simulation is a wgpu
 # compute pipeline and the draw is instanced rendering into an engine layer —
 # so the Cherenkov GPU stack is an unconditional edge, not an optional one.
-waterui-graphics = { version = "0.5.1", features = ["gpu"] }
+waterui-graphics = { version = ">=0.5.1, <0.7", features = ["gpu"] }
 shaderloom = { version = "0.4.0", default-features = false, features = ["runtime"] }
 # `wgpu` is named through `waterui_graphics::wgpu`, the re-export of the exact
 # wgpu the engine links, so the two version bounds cannot diverge.
@@ -55,9 +55,9 @@ shaderloom = { version = "0.4.0", default-features = false, features = ["build"]
 
 [dev-dependencies]
 pollster = "1.0"
-waterui = "0.5.2"
-waterui-graphics = { version = "0.5.1", features = ["gpu", "image-decode"] }
-waterui-testing = "0.5.1"
+waterui = ">=0.5.2, <0.7"
+waterui-graphics = { version = ">=0.5.1, <0.7", features = ["gpu", "image-decode"] }
+waterui-testing = ">=0.5.1, <0.7"
 
 [package.metadata.cargo-machete]
 ignored = ["shaderloom"]

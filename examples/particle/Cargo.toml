@@ -6,5 +6,5 @@ authors = ["Lexo Liu"]
 publish = false
 
 [dependencies]
-waterui = "0.5.2"
+waterui = ">=0.5.2, <0.7"
 waterui-particle = { path = "../.." }
